@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S.C.C.S. – Dashboard chambre froide</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <header>
+    <h1>❄️ S.C.C.S. – Chambre froide</h1>
+    <div class="status">
+      <span id="conn">Connexion…</span>
+      <small id="lastUpdate">Aucune donnée reçue</small>
+    </div>
+  </header>
+
+  <section class="cards">
+    <div class="card">
+      <h3>Température stockage</h3>
+      <p class="big" id="temp">-- °C</p>
+    </div>
+
+    <div class="card">
+      <h3>Ambiance</h3>
+      <p class="big" id="amb">-- °C</p>
+      <small id="hum">Humidité : -- %</small>
+    </div>
+
+    <div class="card">
+      <h3>Porte</h3>
+      <p class="big" id="door">--</p>
+    </div>
+
+    <div class="card">
+      <h3>Refroidissement</h3>
+      <p class="big" id="cooling">--</p>
+    </div>
+
+    <div class="card" id="stateCard">
+      <h3>État du système</h3>
+      <p class="big" id="state">--</p>
+      <small id="cause">&nbsp;</small>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Température en direct</h2>
+    <canvas id="chart"></canvas>
+  </section>
+
+  <section class="panel">
+    <h2>Historique des alertes</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Heure</th><th>État</th><th>Température</th><th>Cause</th></tr>
+        </thead>
+        <tbody id="alerts">
+          <tr id="noAlert"><td colspan="4">Aucune alerte pour le moment</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    Simulation pédagogique – ne constitue pas un dispositif de sécurité réel.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

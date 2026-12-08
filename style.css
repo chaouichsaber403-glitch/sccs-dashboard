@@ -1,0 +1,81 @@
+* { box-sizing: border-box; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f2f5f9;
+  color: #222;
+  margin: 0;
+  padding: 16px;
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+/* ---------- En-tête ---------- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+h1 { margin: 0; font-size: 24px; }
+h2 { margin: 0 0 10px; font-size: 18px; }
+
+.status { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+#conn {
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: #bbb;
+  color: #fff;
+  font-size: 14px;
+}
+#conn.ok  { background: #2ecc71; }
+#conn.err { background: #e74c3c; }
+#lastUpdate { color: #666; }
+
+/* ---------- Cartes ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.card {
+  background: #fff;
+  padding: 14px;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .15);
+  transition: background .3s;
+}
+.card h3 { margin: 0 0 8px; font-size: 14px; color: #666; }
+.big { font-size: 28px; font-weight: bold; margin: 0 0 4px; }
+.card small { color: #555; }
+
+/* Couleurs de l'état du système */
+.card.NORMAL    { background: #d4f5dd; }
+.card.COOLING   { background: #d6e9ff; }
+.card.DOOR_OPEN { background: #ffe8c2; }
+.card.ALARM     { background: #ffc9c9; animation: blink 1s infinite; }
+
+@keyframes blink { 50% { opacity: .7; } }
+
+/* Valeurs sensibles */
+.alert-text { color: #c0392b; }
+
+/* ---------- Panneaux ---------- */
+.panel {
+  background: #fff;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .15);
+}
+.panel canvas { max-height: 320px; }
+
+/* ---------- Tableau ---------- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
+th { background: #fafafa; font-size: 14px; }
+
+footer { text-align: center; color: #888; font-size: 12px; margin-top: 8px; }
