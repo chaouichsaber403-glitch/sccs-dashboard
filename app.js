@@ -51,6 +51,84 @@ function addPoint(temp) {
   chart.update();
 }
 
+/* =====================  SONNERIE D'ALARME  ===================== */
+// Le navigateur interdit de jouer un son avant un clic de l'utilisateur :
+// il faut donc appuyer une fois sur le bouton "Activer le son".
+let audioCtx = null;
+let soundOn = false;
+let alarmTimer = null;
+let currentState = "";
+
+function beep(freq, duration) {
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = "square";
+  osc.frequency.value = freq;
+  gain.gain.value = 0.15;                    // volume (0 à 1)
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + duration);
+}
+
+function alarmPattern() {                    // deux bips : aigu puis grave
+  beep(880, 0.25);
+  setTimeout(() => beep(660, 0.25), 300);
+}
+
+/* ---- Voix : le navigateur lit un texte à voix haute ---- */
+let voiceTimer = null;
+let currentCause = "";
+
+function speak(text) {
+  if (!soundOn || !("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();                       // évite d'empiler les phrases
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "fr-FR";                               // voix française
+  u.rate = 0.95;                                  // vitesse (1 = normale)
+  u.volume = 1;                                   // volume (0 à 1)
+  speechSynthesis.speak(u);
+}
+
+function alarmSentence() {
+  return "Alarme activée";
+}
+
+function startAlarmSound() {
+  if (!soundOn || alarmTimer) return;
+  alarmPattern();
+  alarmTimer = setInterval(alarmPattern, 1000);   // bips répétés chaque seconde
+  speak(alarmSentence());                         // annonce immédiate
+  voiceTimer = setInterval(() => speak(alarmSentence()), 10000);  // puis toutes les 10 s
+}
+
+function stopAlarmSound() {
+  const wasRinging = alarmTimer !== null;
+  clearInterval(alarmTimer);
+  clearInterval(voiceTimer);
+  alarmTimer = null;
+  voiceTimer = null;
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  if (wasRinging) speak("Alarme terminée.");      // annonce de fin
+}
+
+$("soundBtn").addEventListener("click", () => {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+
+  soundOn = !soundOn;
+  $("soundBtn").textContent = soundOn ? "🔊 Son activé" : "🔇 Activer le son";
+  $("soundBtn").classList.toggle("on", soundOn);
+
+  if (soundOn) {
+    beep(660, 0.15);                         // petit bip de test
+    speak("Son activé");                     // test de la voix
+    if (currentState === "ALARM") startAlarmSound();
+  } else {
+    stopAlarmSound();
+  }
+});
+
 /* =====================  HISTORIQUE DES ALERTES  ===================== */
 let lastState = "";
 
@@ -95,6 +173,12 @@ function updateUI(d) {
     addAlert(d);
   }
   lastState = d.state;
+
+  // Sonnerie : active tant que l'état est ALARM, arrêtée dès le retour à la normale
+  currentState = d.state;
+  currentCause = d.cause || "";
+  if (d.state === "ALARM") startAlarmSound();
+  else stopAlarmSound();
 }
 
 /* =====================  CONNEXION MQTT  ===================== */

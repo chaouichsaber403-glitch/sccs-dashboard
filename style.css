@@ -4,10 +4,9 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   background: #f2f5f9;
   color: #222;
-  margin: 0;
+  margin: 0 auto;
   padding: 16px;
   max-width: 1100px;
-  margin-inline: auto;
 }
 
 /* ---------- En-tête ---------- */
@@ -32,6 +31,17 @@ h2 { margin: 0 0 10px; font-size: 18px; }
 #conn.ok  { background: #2ecc71; }
 #conn.err { background: #e74c3c; }
 #lastUpdate { color: #666; }
+
+#soundBtn {
+  padding: 6px 12px;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+#soundBtn.on { background: #d4f5dd; border-color: #2ecc71; }
+#soundBtn:focus-visible { outline: 2px solid #2980b9; outline-offset: 2px; }
 
 /* ---------- Cartes ---------- */
 .cards {
@@ -58,6 +68,9 @@ h2 { margin: 0 0 10px; font-size: 18px; }
 .card.ALARM     { background: #ffc9c9; animation: blink 1s infinite; }
 
 @keyframes blink { 50% { opacity: .7; } }
+@media (prefers-reduced-motion: reduce) {
+  .card.ALARM { animation: none; }
+}
 
 /* Valeurs sensibles */
 .alert-text { color: #c0392b; }
